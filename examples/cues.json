@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "duration_ms": 5000,
+  "cues": [
+    {"id":"sample-1", "start_ms":100, "end_ms":2100, "columns":[
+      {"role":"Narrator", "lines":[{"language":"en","text":"The room is quiet."},{"language":"zh","text":"房间很安静。"}]}
+    ]},
+    {"id":"sample-2", "start_ms":2200, "end_ms":4900, "columns":[
+      {"role":"A", "lines":[{"language":"en","text":"I am here."},{"language":"zh","text":"我在这里。"}]},
+      {"role":"B", "lines":[{"language":"en","text":"I can hear you."},{"language":"zh","text":"我听见你了。"}]}
+    ]}
+  ]
+}

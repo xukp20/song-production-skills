@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.wav
+*.flac
+*.mp3
+*.mp4
+*.m4a
+*.safetensors
+*.onnx
+*.pth
+*.pt
+out/
