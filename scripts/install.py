@@ -3,8 +3,13 @@
 import argparse
 from pathlib import Path
 import shutil
+import sys
 
 def main():
+    # Legacy Windows locales cannot encode every valid filesystem name.
+    # Keep the real path for I/O; escape only unprintable console characters.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dest",required=True,type=Path)
     g=p.add_mutually_exclusive_group(required=True)

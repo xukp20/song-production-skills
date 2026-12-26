@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -93,16 +94,17 @@ class InstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="歌曲 test ") as td:
             dest=Path(td)/"skills"
             cmd=[sys.executable,str(ROOT/"scripts/install.py"),"--dest",str(dest),"--skill","subtitle-render"]
-            subprocess.run([*cmd,"--dry-run"],check=True,capture_output=True)
+            env={**os.environ,"PYTHONIOENCODING":"cp1252"}
+            subprocess.run([*cmd,"--dry-run"],check=True,capture_output=True,env=env)
             self.assertFalse(dest.exists())
-            subprocess.run(cmd,check=True,capture_output=True)
+            subprocess.run(cmd,check=True,capture_output=True,env=env)
             skill=dest/"subtitle-render"
             self.assertTrue((skill/"SKILL.md").exists())
             self.assertTrue((skill/"assets/classic-16x9.json").exists())
             unrelated=Path(td)/"unrelated";unrelated.mkdir()
             local_cues=unrelated/"歌词 sample.json";shutil.copyfile(fixture,local_cues)
             result=unrelated/"output sample.ass"
-            subprocess.run([sys.executable,str(skill/"scripts/render.py"),str(local_cues),str(result)],cwd=unrelated,check=True,capture_output=True)
+            subprocess.run([sys.executable,str(skill/"scripts/render.py"),str(local_cues),str(result)],cwd=unrelated,check=True,capture_output=True,env=env)
             self.assertIn("PlayResX: 1600",result.read_text(encoding="utf-8"))
             self.assertIn("房间很安静",result.read_text(encoding="utf-8"))
             r=subprocess.run(cmd,capture_output=True);self.assertNotEqual(r.returncode,0)
