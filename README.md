@@ -2,22 +2,23 @@
 
 # Song Production Skills
 
-**Composable Agent Skills for song audio processing, lyric alignment and multilingual stage subtitles.**
+**Composable Agent Skills for song audio processing, lyric alignment, multilingual stage subtitles, and narrative music videos.**
 
 [![Checks](https://github.com/xukp20/song-production-skills/actions/workflows/check.yml/badge.svg)](https://github.com/xukp20/song-production-skills/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Skills](https://img.shields.io/badge/Agent_Skills-12-5865F2)
+![Skills](https://img.shields.io/badge/Agent_Skills-14-5865F2)
 
 [简体中文](README.zh-CN.md) · [Skills](#skills) · [Install](#install) · [Quick start](#quick-start) · [Architecture](#architecture)
 
 </div>
 
-Create an instrumental or backing-vocal practice track, reconcile lyrics to a specific recording, or render bilingual captions for a performance. **Start with the materials you already have and run only the stages you need.** Bring your own recordings, lyrics, scores, templates, and installed model backends.
+Create an instrumental or backing-vocal practice track, reconcile lyrics to a specific recording, render bilingual captions for a performance, or create a reference-led narrative still-image MV. **Start with the materials you already have and run only the stages you need.** Bring your own recordings, lyrics, scores, templates, and installed model backends.
 
 ## What makes it different?
 
 - **Independent stages:** audio, lyric/role analysis, timing, design, rendering and review are separate Skills.
 - **Song-aware decisions:** alternate soloists use one column; overlapping different lyrics can use stable two-column layouts. Keep long notes and backing-vocal tails intact.
+- **Visual continuity:** distinguish stage backgrounds from narrative images, lock characters and locations, check intentional repeated motifs, and treat motion as optional.
 - **Portable tools:** reference scripts use Python and FFmpeg; audio separation/ASR guidance covers interchangeable local backends instead of requiring one model, platform or account.
 - **Reviewable results:** keep source audio untouched, distinguish evidence from guesses, reuse approved stems and cues when only a later layer changes.
 
@@ -26,7 +27,7 @@ Create an instrumental or backing-vocal practice track, reconcile lyrics to a sp
 Use an Agent Skills-compatible installer, or copy complete skill folders into the target harness's skill directory.
 
 ```bash
-# Install all 12 Skills (choose the target agent when prompted)
+# Install all 14 Skills (choose the target agent when prompted)
 npx skills add xukp20/song-production-skills
 
 # Install only what you need
@@ -58,6 +59,8 @@ For Claude Code, Cursor, Gemini CLI, or other compatible agents, specify their a
 | | [lyrics-alignment](skills/lyrics-alignment/) | Acoustic onsets, endings and display times |
 | Visual | [subtitle-layout](skills/subtitle-layout/) | Stable role columns, semantic line breaks, legibility |
 | | [subtitle-visual-design](skills/subtitle-visual-design/) | Aspect ratio, safe areas, background/profile choices |
+| | [visual-asset-generation](skills/visual-asset-generation/) | Reference-led characters, rooms and background art |
+| | [narrative-mv](skills/narrative-mv/) | Frame-clock storyboard, still/motion quality review |
 | | [subtitle-render](skills/subtitle-render/) | SRT, VTT, ASS, editable PPTX or MP4 |
 | Review | [production-review](skills/production-review/) | Per-layer quality checks and scoped re-review |
 | Workflow | [song-production](skills/song-production/) | Optional router; skip completed or irrelevant stages |
@@ -73,6 +76,15 @@ For Claude Code, Cursor, Gemini CLI, or other compatible agents, specify their a
 | Reliable lead/backing stems | Backing retained, lead removed | audio-mixing → review |
 | Supplied lyrics + actual recording | Timing and role corrections | lyrics-reconcile → vocal-role-analysis → lyrics-alignment |
 | Approved display cues | New theme or aspect ratio | subtitle-visual-design → subtitle-render |
+| Approved recording, cues and imagery | Narrative MV, static first | visual-asset-generation → narrative-mv → production-review |
+
+### Validate an invented narrative shot plan
+
+```bash
+python skills/narrative-mv/scripts/validate_plan.py skills/narrative-mv/assets/example-shot-plan.json
+```
+
+The checker verifies frame coverage and explicitly marked image reuse, plus optional motion playback constraints. It does not render scenes or judge image/voice quality. Advanced scene composition/animation uses a separate suitable editor; the reference subtitle renderer remains a static baseline.
 
 ### Render the included invented test fixture
 
@@ -117,6 +129,13 @@ flowchart LR
     Y --> C[Display cues]
     C --> V[Render]
     D[Visual profile / assets] --> V
+    D --> N[Optional narrative shot plan]
+    P --> N
+    C --> N
+    N --> NV[Narrative MV render]
+    C --> NV
+    M --> NV
+    NV --> Q
     M --> V
     V --> Q[Review]
     M --> Q
@@ -139,7 +158,7 @@ Use `python scripts/doctor.py` to discover local tools. CPU, CUDA, macOS acceler
 python -m unittest discover -s tests -v
 ```
 
-CI runs the core tests on Linux, macOS and Windows. Linux explicitly verifies FFmpeg features and runs the video integration test; other platforms run it when FFmpeg is installed. Test cases include isolated skill installation, non-ASCII/space-containing paths, invalid cue timing, dual-column layout, editable slides and clipping. Successful tests do not establish model quality, vocalist identity or musical correctness.
+CI runs the core tests on Linux, macOS and Windows. Linux explicitly verifies FFmpeg features and runs the video integration test; other platforms run it when FFmpeg is installed. Test cases include isolated skill installation, non-ASCII/space-containing paths, invalid cue timing, dual-column layout, editable slides, clipping, and exact shot-partition / motion-mode invariants. Successful tests do not establish model quality, vocalist identity or musical correctness.
 
 ## Scope & license
 

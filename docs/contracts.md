@@ -9,6 +9,8 @@ Suggested artifacts (only the display cue v1 format is enforced by the reference
 - `roles.json`: semantic attribution intervals with one or more roles and evidence (an overlap is not a single singer); separate from assumed waveform tracks.
 - `mixplan.json`: aligned tracks and explicit envelopes or DAW-equivalent edits; reference mixer accepts the small PCM plan in its own documentation.
 - `cues.json`: finalized display blocks; one or two columns, language/text, optional role; may differ from acoustic timing. See schema and example.
+- `visual-assets.json`: source provenance/rights, asset/reference IDs, model/prompt/version, dimensions, review decision and intended use. See visual-asset-generation for non-mandatory fields.
+- `shot-plan.json`: optional contiguous half-open frame intervals, recording sample count/rate and rational fps; source-clock visual cuts independent of display cues. See narrative-mv for a validator and synthetic example.
 - render profile: dimensions, fonts and sizes, margin and scene choices; reference renderer accepts static profile JSON.
 - review receipt: per-layer pass/fail/uncertain, inspected intervals and concrete corrections.
 

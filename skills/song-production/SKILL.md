@@ -1,6 +1,6 @@
 ---
 name: song-production
-description: Orchestrate independent song audio, lyric verification, timing, subtitle and render steps according to provided assets and requested deliverables.
+description: Orchestrate independent song audio, lyric verification, timing, subtitle, narrative visual and render steps according to provided assets and requested deliverables.
 ---
 
 # Song production orchestration
@@ -19,9 +19,13 @@ Select minimum necessary modules; if an installed skill is absent, follow equiva
 | Align text to actual singing | lyrics-alignment |
 | Stable bilingual/multilingual display blocks | subtitle-layout |
 | Theme, ratio, background | subtitle-visual-design |
+| Reference-led artwork and identity continuity | visual-asset-generation |
+| Narrative still/motion MV | narrative-mv |
 | Render subtitle/PPTX/video | subtitle-render |
 | Acceptance | production-review |
 
 Treat audio and lyric/subtitle branches independently. Input can be just audio, just lyrics, just timed subtitle data, or any combination. If supplied backing is correct, skip separation; if supplied cue timing and translation are accepted, skip the entire lyric process; if only audio is requested, do not render. When roles are uncertain, gather evidence and mark only disputed segments. For a new background reuse approved cue/audio data. When timing changes, rerender affected video or slide artifacts only.
+
+For narrative work, keep shot intervals on one integer frame clock independent of caption cue transitions. A still-image MV and stage-subtitle video can reuse aligned approved audio and cues but have distinct visual plans. Only use motion if appropriate; review raw clips and retain the approved still fallback. Publication, if requested, is a separate user-approved operation.
 
 Use integer ms source-clock segments; editable text with stable IDs/languages; separated tracks with sample-rate/offset metadata; explicit gain plan; display cue JSON; render profile; per-layer receipts. Store outputs in a user-chosen workspace; do not mandate a particular directory, account or provider. Never modify source files. Show a small sample when unresolved aesthetic decisions warrant it. Provide requested outputs with known limitations, preserve human approval boundaries.

@@ -1,0 +1,11 @@
+{
+  "sample_rate": 48000,
+  "duration_samples": 144001,
+  "fps_num": 24,
+  "fps_den": 1,
+  "shots": [
+    {"id": "opening", "start_frame": 0, "end_frame": 24, "asset_id": "room-wide", "kind": "still", "objective": "establish room"},
+    {"id": "detail", "start_frame": 24, "end_frame": 48, "asset_id": "clock-detail", "kind": "still", "objective": "draw attention to time"},
+    {"id": "return", "start_frame": 48, "end_frame": 73, "asset_id": "room-wide", "kind": "still", "objective": "return to opening", "reuse_reason": "intentional return to the same room"}
+  ]
+}

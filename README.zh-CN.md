@@ -2,22 +2,23 @@
 
 # Song Production Skills · 歌曲制作 Skills
 
-**可组合的歌曲音频处理、歌词时间轴与多语言舞台字幕 Agent Skills。**
+**可组合的歌曲音频处理、歌词时间轴、多语言舞台字幕与叙事 MV Agent Skills。**
 
 [![Checks](https://github.com/xukp20/song-production-skills/actions/workflows/check.yml/badge.svg)](https://github.com/xukp20/song-production-skills/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Skills](https://img.shields.io/badge/Agent_Skills-12-5865F2)
+![Skills](https://img.shields.io/badge/Agent_Skills-14-5865F2)
 
 [English](README.md) · [安装](#安装) · [模块](#模块) · [快速开始](#快速开始) · [能力边界](#能力边界)
 
 </div>
 
-制作纯伴奏、保留伴唱的练习版，校验歌曲歌词与实际演唱版本，或制作双语/三语舞台彩幕。**从已有素材出发，按需求使用独立模块**，而不是固定的单体工作流。模型、硬件、软件、背景、画面比例和 Agent 均可替换。
+制作纯伴奏、保留伴唱的练习版，校验歌曲歌词与实际演唱版本，制作双语/三语舞台彩幕，或制作参考资料驱动的静态叙事 MV。**从已有素材出发，按需求使用独立模块**，而不是固定的单体工作流。模型、硬件、软件、背景、画面比例和 Agent 均可替换。
 
 ## 特点
 
 - 音频处理和歌词字幕完全分离，可以独立运行。
 - 关注歌曲特有的问题：真实重叠对唱、独唱与群唱切换、长音、伴唱尾音、角色归属、译文分句。
+- 叙事 MV 与演出字幕版分开设计，锁定人物、空间和画面时间轴；动态镜头按需选用。
 - 提供可复用的轻量脚本与多种后端参考，不强制安装额外模型。
 - 原始素材保持不变，检查发现的问题可局部修复，不必重新生成所有成品。
 
@@ -53,6 +54,8 @@ python scripts/doctor.py
 | | [lyrics-alignment](skills/lyrics-alignment/) | 实际开口、结束和字幕显示时间轴 |
 | 画面 | [subtitle-layout](skills/subtitle-layout/) | 单栏轮唱、连续重叠双栏、自然换行 |
 | | [subtitle-visual-design](skills/subtitle-visual-design/) | 比例、视觉主题与字幕安全区 |
+| | [visual-asset-generation](skills/visual-asset-generation/) | 史料、角色和空间母图、画风与连续性 |
+| | [narrative-mv](skills/narrative-mv/) | 统一帧时钟，静态叙事分镜及可选动态检验 |
 | | [subtitle-render](skills/subtitle-render/) | SRT/VTT/ASS、可编辑 PPTX、MP4 |
 | 验收 | [production-review](skills/production-review/) | 分层检查，只复查变化影响的内容 |
 | 编排 | [song-production](skills/song-production/) | 可选顶层流程，按已有素材跳过不必要步骤 |
@@ -66,6 +69,15 @@ python scripts/doctor.py
 - 已有分离音轨，需要保留伴唱：按实际声学区间混音，确保尾音和重叠伴唱不中断。
 - 已有认可的歌词时间轴：直接调整主题、比例、渲染。
 - 多人歌曲：角色分析和证据核验是可选增强，不假设普通语音识别足以准确区分合唱。
+- 已有音频、字幕时间轴和配图，需要叙事 MV：视觉素材 → 叙事 MV → 验收。优先使用静态图，动态为可选优化，演出字幕版使用独立背景布局。
+
+**验证原创分镜测试数据：**
+
+```bash
+python skills/narrative-mv/scripts/validate_plan.py skills/narrative-mv/assets/example-shot-plan.json
+```
+
+该工具只检查帧区间覆盖、重复素材原因和动态播放约束，不负责渲染或判断美术及音乐质量。
 
 **用仓库的原创测试文本做无声字幕预览：**
 
@@ -100,7 +112,7 @@ python scripts/doctor.py
 python -m unittest discover -s tests -v
 ```
 
-CI 在 Linux、macOS、Windows 检查基础功能，在 Linux 核实 FFmpeg 能力并运行视频集成测试；其他平台具备 FFmpeg 时也会运行。测试覆盖独立安装、中文/空格路径、无效字幕时间、单双栏布局、可编辑幻灯片和削波拒绝。自动化测试不等同于声部分离、角色身份和歌词正确性的人工验收。
+CI 在 Linux、macOS、Windows 检查基础功能，在 Linux 核实 FFmpeg 能力并运行视频集成测试；其他平台具备 FFmpeg 时也会运行。测试覆盖独立安装、中文/空格路径、无效字幕时间、单双栏布局、可编辑幻灯片、削波拒绝、分镜帧区间及动态模式约束。自动化测试不等同于声部分离、角色身份和歌词正确性的人工验收。
 
 ## 能力边界
 
