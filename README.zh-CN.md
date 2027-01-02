@@ -55,7 +55,7 @@ python scripts/doctor.py
 | 画面 | [subtitle-layout](skills/subtitle-layout/) | 单栏轮唱、连续重叠双栏、自然换行 |
 | | [subtitle-visual-design](skills/subtitle-visual-design/) | 比例、视觉主题与字幕安全区 |
 | | [visual-asset-generation](skills/visual-asset-generation/) | 史料、角色和空间母图、画风与连续性 |
-| | [narrative-mv](skills/narrative-mv/) | 统一帧时钟，静态叙事分镜及可选动态检验 |
+| | [narrative-mv](skills/narrative-mv/) | 统一帧时钟，人物调度、机位、光照与静态/动态分镜检验 |
 | | [subtitle-render](skills/subtitle-render/) | SRT/VTT/ASS、可编辑 PPTX、MP4 |
 | 验收 | [production-review](skills/production-review/) | 分层检查，只复查变化影响的内容 |
 | 编排 | [song-production](skills/song-production/) | 可选顶层流程，按已有素材跳过不必要步骤 |

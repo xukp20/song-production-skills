@@ -18,7 +18,7 @@ Create an instrumental or backing-vocal practice track, reconcile lyrics to a sp
 
 - **Independent stages:** audio, lyric/role analysis, timing, design, rendering and review are separate Skills.
 - **Song-aware decisions:** alternate soloists use one column; overlapping different lyrics can use stable two-column layouts. Keep long notes and backing-vocal tails intact.
-- **Visual continuity:** distinguish stage backgrounds from narrative images, lock characters and locations, check intentional repeated motifs, and treat motion as optional.
+- **Visual continuity:** distinguish stage backgrounds from narrative images, lock characters and locations, design speaker/listener blocking, eyelines and story-driven light, check intentional repeated motifs, and treat motion as optional.
 - **Portable tools:** reference scripts use Python and FFmpeg; audio separation/ASR guidance covers interchangeable local backends instead of requiring one model, platform or account.
 - **Reviewable results:** keep source audio untouched, distinguish evidence from guesses, reuse approved stems and cues when only a later layer changes.
 
@@ -60,7 +60,7 @@ For Claude Code, Cursor, Gemini CLI, or other compatible agents, specify their a
 | Visual | [subtitle-layout](skills/subtitle-layout/) | Stable role columns, semantic line breaks, legibility |
 | | [subtitle-visual-design](skills/subtitle-visual-design/) | Aspect ratio, safe areas, background/profile choices |
 | | [visual-asset-generation](skills/visual-asset-generation/) | Reference-led characters, rooms and background art |
-| | [narrative-mv](skills/narrative-mv/) | Frame-clock storyboard, still/motion quality review |
+| | [narrative-mv](skills/narrative-mv/) | Frame-clock storyboard, staging, camera and lighting, still/motion review |
 | | [subtitle-render](skills/subtitle-render/) | SRT, VTT, ASS, editable PPTX or MP4 |
 | Review | [production-review](skills/production-review/) | Per-layer quality checks and scoped re-review |
 | Workflow | [song-production](skills/song-production/) | Optional router; skip completed or irrelevant stages |

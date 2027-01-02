@@ -71,6 +71,7 @@ class NarrativeTests(unittest.TestCase):
                            capture_output=True)
             installed = dest / "narrative-mv"
             self.assertTrue((installed / "references/motion-and-transitions.md").is_file())
+            self.assertTrue((installed / "references/shot-direction.md").is_file())
             self.assertTrue((dest / "visual-asset-generation/references/asset-checklist.md").is_file())
             result = subprocess.run([sys.executable, str(installed / "scripts/validate_plan.py"),
                                      str(installed / "assets/example-shot-plan.json")],
