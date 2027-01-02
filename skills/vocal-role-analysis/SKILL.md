@@ -14,3 +14,6 @@ Separate semantic attribution (who sings which words) from waveform separation (
 6. Check boundaries where solo becomes chorus, chorus answers solo, and the final coda. Ask for a review of uncertain hard cases only. Role evidence should guide a mix plan, not guarantee clean waveform extraction.
 
 Optional tools: music-specific singer embeddings if locally available, spectrograms, waveform views, supplied score/film; speech tools such as pyannote/WhisperX are supplementary and are not reliable for layered singing. Do not identify performers by face or claim biological identity from audio.
+
+## Independent acoustic events
+Keep role events on the source sample clock (or explicit ms with sample-rate mapping), separate from caption blocks. For each foreground and support event record role, stem candidate, actual onset, sustained body, tail/release, evidence and confidence; allow intervals to overlap, including a preceding response still sounding beneath the next lead. A display cue may merge, split, or hold words for readability; its end is not a mix gain cutoff. Distinguish coincident lead/backing, confirmed backing-only cores and uncertain leakage. Save untouched stems and evidence so subsequent mixing can independently adjust only changed events.
